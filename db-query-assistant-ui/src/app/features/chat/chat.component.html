@@ -1,0 +1,73 @@
+<div class="chat-wrapper">
+  <button class="chat-launcher" (click)="toggleChat()" [class.active]="isOpen">
+    <span *ngIf="!isOpen">💬</span>
+    <span *ngIf="isOpen">✕</span>
+  </button>
+
+  <div class="chat-window" [class.show]="isOpen">
+    <div class="chat-header">
+      <div class="bot-info">
+        <div class="avatar-circle">🤖</div>
+        <div>
+          <h4>AI Assistant</h4>
+          <span class="status">Online</span>
+        </div>
+      </div>
+      <button class="back-btn" *ngIf="selectedMode" (click)="goBack()">Back</button>
+    </div>
+
+    <div class="chat-body" #scrollMe>
+
+      <div *ngIf="!selectedMode" class="welcome-container">
+        <p class="guide-text">Select a workspace to begin:</p>
+        <div class="mode-grid">
+          <button (click)="selectMode('STUDENT')">
+            <span class="icon">📘</span> Student Records
+          </button>
+
+          <button (click)="selectMode('INVOICE')">
+            <span class="icon">💰</span> Invoices
+          </button>
+
+          <button (click)="selectMode('IMPORT_USER')">
+            <span class="icon">📦</span> Import (User)
+          </button>
+
+          <button (click)="selectMode('IMPORT_ADMIN')">
+            <span class="icon">🔐</span> Import (Admin)
+          </button>
+        </div>
+      </div>
+
+      <div *ngFor="let msg of messages" class="msg-row" [ngClass]="msg.sender">
+        <div class="bubble">
+          <pre style="white-space: pre-wrap; font-family: inherit;">
+{{ msg.message }}
+          </pre>
+          <span class="time">{{ msg.timestamp | date:'HH:mm' }}</span>
+        </div>
+      </div>
+
+      <div *ngIf="isLoading" class="msg-row bot">
+        <div class="bubble typing">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="chat-footer" *ngIf="selectedMode">
+      <input
+        type="text"
+        [(ngModel)]="userInput"
+        placeholder="Ask a question..."
+        (keyup.enter)="sendMessage()"
+      />
+      <button class="send-btn"
+              (click)="sendMessage()"
+              [disabled]="!userInput.trim() || isLoading">
+        ➤
+      </button>
+    </div>
+  </div>
+</div>

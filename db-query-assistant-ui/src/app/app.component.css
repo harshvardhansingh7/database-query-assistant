@@ -1,0 +1,41 @@
+/* Reset default spacing */
+:host {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+/* Fullscreen background image */
+.background {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100vw;
+  height: 100vh;
+
+  background-image: url('../assets/accenture_logo.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+
+  opacity: 0.08;              /* optional soft effect */
+  pointer-events: none;       /* IMPORTANT: allows clicks through */
+  z-index: -1;
+}
+
+/* Foreground content */
+.content {
+  position: relative;
+  z-index: 1;
+
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Optional heading style */
+/* h1 {
+  margin-bottom: 16px;
+  font-size: 24px;
+  font-weight: 600;
+} */
